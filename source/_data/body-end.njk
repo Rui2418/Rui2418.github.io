@@ -1,0 +1,20 @@
+{# ============================================================
+   插入到 </body> 之前 — 自定义 JS、统计代码
+   ============================================================ #}
+
+{# 示例: 回到顶部时添加平滑滚动 #}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 图片加载后添加 fade-in 效果
+    document.querySelectorAll('.post-body img').forEach(function(img) {
+      img.style.opacity = '0';
+      img.style.transition = 'opacity 0.5s ease';
+      img.onload = function() {
+        img.style.opacity = '1';
+      };
+      if (img.complete) {
+        img.style.opacity = '1';
+      }
+    });
+  });
+</script>

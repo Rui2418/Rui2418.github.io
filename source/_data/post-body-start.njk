@@ -1,0 +1,12 @@
+{# ============================================================
+   插入到文章正文之前 — 封面图、提示信息等
+   ============================================================ #}
+
+{# 如果文章有 photos,这里不做额外处理 (NexT 已经处理了) #}
+{# 可以在这里加自定义的提示,例如: 旧文章警告 #}
+
+{%- if page.date and date(page.date, 'X') < date('2025-01-01', 'X') %}
+<div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; color: #856404;">
+  ⚠️ 这是一篇较早的文章,内容可能已过时。
+</div>
+{%- endif %}

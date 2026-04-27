@@ -1,0 +1,80 @@
+// ============================================================
+// 自定义样式 — 随心所欲改外观
+// 语法: Stylus (建议) 或纯 CSS
+// ============================================================
+
+// --- 全局 ---
+// 修改链接颜色
+a {
+  transition: color 0.2s ease;
+}
+.post-body a {
+  color: #4a90d9;
+  border-bottom: 1px dashed #4a90d9;
+  &:hover {
+    color: #e94560;
+    border-bottom-color: #e94560;
+  }
+}
+
+// --- 首页文章卡片 ---
+.post-block {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// --- 文章标题 ---
+.posts-expand .post-title {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+// --- 标签云美化 ---
+.tag-cloud a {
+  display: inline-block;
+  padding: 4px 12px;
+  margin: 3px;
+  border-radius: 20px;
+  background: rgba(74, 144, 217, 0.1);
+  transition: all 0.2s ease;
+  &:hover {
+    background: #4a90d9;
+    color: #fff !important;
+  }
+}
+
+// --- 侧边栏微调 ---
+.sidebar-inner {
+  padding-top: 20px;
+}
+
+// --- 深色模式适配 ---
+@media (prefers-color-scheme: dark) {
+  .post-block {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+  }
+  .post-body a {
+    color: #6db3f2;
+    border-bottom-color: #6db3f2;
+    &:hover {
+      color: #ff6b81;
+      border-bottom-color: #ff6b81;
+    }
+  }
+  .tag-cloud a {
+    background: rgba(109, 179, 242, 0.15);
+    &:hover {
+      background: #6db3f2;
+      color: #000 !important;
+    }
+  }
+}
